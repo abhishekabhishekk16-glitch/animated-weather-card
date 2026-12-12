@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Weather Card</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <div class="weather-card" id="weatherCard" data-weather="rain">
+      <!-- Canvas for animated rain, splashes, and lightning -->
+      <canvas id="weatherCanvas"></canvas>
+      <div class="lightning-flash" id="lightningFlash"></div>
+
+      <!-- Top Header -->
+      <header class="card-header">
+        <span class="location" id="locationName">📍 London</span>
+        <div class="header-right">
+          <span class="date" id="dateText">Sat, Dec 12</span>
+          <button class="audio-btn" id="audioToggle" title="Toggle Weather Audio" aria-label="Toggle Weather Audio">🔇</button>
+        </div>
+      </header>
+
+      <!-- City Search Bar -->
+      <form class="search-bar" id="searchForm">
+        <input type="text" id="cityInput" placeholder="Search city (e.g. Kochi, Tokyo)..." autocomplete="off" />
+        <button type="submit">Go</button>
+      </form>
+
+      <!-- Temperature & Sky Info -->
+      <section class="weather-main">
+        <div class="temp-row">
+          <h1 class="temperature" id="tempDisplay">14°</h1>
+          <div class="sky-visual" id="skyVisual">
+            <div class="sun"></div>
+            <div class="moon"></div>
+            <div class="cloud cloud-back"></div>
+            <div class="cloud cloud-front"></div>
+          </div>
+        </div>
+        <p class="condition" id="conditionText">Light Rain</p>
+        <p class="high-low" id="highLowText">H:16° L:11°</p>
+        <span class="hint" id="hintText">Tap sky for lightning & thunder · Tap 🔇 for sound</span>
+      </section>
+
+      <!-- Glass Bottom Forecast Panel -->
+      <section class="glass-panel" id="glassPanel">
+        <div class="metrics">
+          <div class="metric">
+            <span class="label">Humidity</span>
+            <span class="value" id="humidityVal">88%</span>
+          </div>
+          <div class="metric">
+            <span class="label">Wind</span>
+            <span class="value" id="windVal">18 km/h</span>
+          </div>
+          <div class="metric">
+            <span class="label">Feels like</span>
+            <span class="value" id="feelsVal">12°</span>
+          </div>
+        </div>
+
+        <div class="hourly-list" id="hourlyList"></div>
+
+        <!-- Mode Switcher Tabs -->
+        <nav class="mode-tabs">
+          <button class="tab active" data-mode="rain">Rain</button>
+          <button class="tab" data-mode="storm">Storm</button>
+          <button class="tab" data-mode="clear">Night</button>
+          <button class="tab" data-mode="sunny">Sunny</button>
+        </nav>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
